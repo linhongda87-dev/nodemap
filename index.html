@@ -340,8 +340,9 @@ function renderList(){let rows=[],html='';
  document.getElementById('list').innerHTML=html||'<p class="lead">没有匹配条目</p>';
  document.getElementById('count').textContent=tab==='history'?'':rows.length+' 个符合条件的条目';const ci=document.getElementById('countInline');if(ci)ci.innerHTML='<b>'+rows.length+'</b> 个符合条件的套餐';
  document.getElementById('more').style.display=rows.length>shown?'block':'none';}
+function navClick(k){if(k==='radar'){location.href='/scene/';return}tab=k;F={};OPEN='';shown=100;render();scrollTo(0,0)}
 function render(){
- document.getElementById('bottom').innerHTML=NAV.map(n=>`<button class="${tab===n[0]?'on':''}" onclick="${n[0]==='radar' ? \"location.href='/scene/'\" : `tab='${n[0]}';F={};OPEN='';shown=100;render();scrollTo(0,0)`}"><i>${n[2]}</i>${n[1]}</button>`).join('');
+ document.getElementById('bottom').innerHTML=NAV.map(n=>`<button class="${tab===n[0]?'on':''}" onclick="navClick('${n[0]}')"><i>${n[2]}</i>${n[1]}</button>`).join('');
  document.body.dataset.tab=tab;document.getElementById('q').placeholder={app:'搜索应用',vps:'搜索 VPS 套餐',airport:'搜索机场',api:'搜索 API / 云服务',history:'搜索人物',wiki:'搜索百科'}[tab]||'搜索';
  document.getElementById('filters').innerHTML=filters();renderList();}
 document.addEventListener('click',e=>{if(OPEN&&!e.target.closest('.vfilters,.vmenu')){OPEN='';render()}});
