@@ -323,7 +323,7 @@ function match(x){
   if(F.aprice==='免费'&&x.p!=='免费')return false;if(F.aprice==='付费'&&!(x.p&&x.p!=='免费'&&x.p!=='待核实'))return false;if(F.aprice==='待核实'&&x.p!=='待核实')return false;}
  return true}
 function sorted(rows){const s=F.sort||(tab==='vps'?'价格':'综合');
- if(s==='价格')rows.sort((a,b)=>((a.pc??1e9)/(MONTHS[a.per]||1))-((b.pc??1e9)/(MONTHS[b.per]||1)));else if(s==='综合')rows.sort((a,b)=>tab==='app'?(dlRank(a)-dlRank(b)||a.o-b.o):a.o-b.o);
+ if(s==='价格')rows.sort((a,b)=>((a.pc??1e9)/(MONTHS[a.per]||1))-((b.pc??1e9)/(MONTHS[b.per]||1)));else if(s==='综合')rows.sort((a,b)=>a.o-b.o);
  if(s==='流量')rows.sort((a,b)=>(b.t||0)-(a.t||0));
  if(s==='名称')rows.sort((a,b)=>a.n.localeCompare(b.n,'zh'));
  if(s==='评分数'||s==='评分')rows.sort((a,b)=>(b.rc||0)-(a.rc||0)||(b.stars||0)-(a.stars||0));
