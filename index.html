@@ -323,7 +323,7 @@ function match(x){
   if(F.aprice==='免费'&&x.p!=='免费')return false;if(F.aprice==='付费'&&!(x.p&&x.p!=='免费'&&x.p!=='待核实'))return false;if(F.aprice==='待核实'&&x.p!=='待核实')return false;}
  return true}
 function sorted(rows){const s=F.sort||(tab==='vps'?'价格':'综合');
- if(s==='价格')rows.sort((a,b)=>((a.pc??1e9)/(MONTHS[a.per]||1))-((b.pc??1e9)/(MONTHS[b.per]||1)));else if(s==='综合')rows.sort((a,b)=>a.o-b.o);
+ if(s==='价格')rows.sort((a,b)=>((a.pc??1e9)/(MONTHS[a.per]||1))-((b.pc??1e9)/(MONTHS[b.per]||1)));else if(s==='综合')rows.sort((a,b)=>tab==='app'?(dlRank(a)-dlRank(b)||a.o-b.o):a.o-b.o);
  if(s==='流量')rows.sort((a,b)=>(b.t||0)-(a.t||0));
  if(s==='名称')rows.sort((a,b)=>a.n.localeCompare(b.n,'zh'));
  if(s==='评分数'||s==='评分')rows.sort((a,b)=>(b.rc||0)-(a.rc||0)||(b.stars||0)-(a.stars||0));
@@ -354,6 +354,7 @@ function airportCard(x){
  if(x.per==='月均起'&&x.pc){const m=MONTHS[x.per0]||1;big=(x.per0&&x.per0!=='月付'?'≈':'')+'¥'+(+x.pc.toFixed(2))+(x.per0&&x.per0!=='月付'?'/月':'');small=x.per0&&x.per0!=='月付'?x.per0+' ¥'+(+(x.pc*m).toFixed(2)):'/月起';}
  else{big=(x.p||'—').replace(/\s+/g,'');small=x.per||''}
  return `<article class="airrow">${iconHtml(x,40)}<div class="airmain"><div class="airname"><span>${esc(x.n)}</span>${tag&&tab==='airport'?`<span class="airtag ${tag[1]}">${tag[0]}</span>`:''}${x.risk?`<span class="riskbadge">⚠ ${esc(x.risk)}</span>`:``}</div><div class="airspec">${esc(parts.join(' · ')||x.sub||'规格见官网')}</div></div><div class="airside"><span class="airprice">${esc(big)}<small>${esc(small)}</small></span>${buyBtn(x,tab==='airport'?'直达官网':undefined)}</div>${sell?`<div class="airsell">${esc(sell)}</div>`:''}</article>`}
+function dlRank(x){const u=String(x.buy||'');if(u.includes('apps.apple.com'))return 0;if(u.includes('play.google.com'))return 2;if(u.includes('appgallery.huawei.com'))return 3;if(u.includes('github.'))return 4;return 1}
 function dlLabel(x){const u=String(x.buy||'');if(u.includes('github.com')||u.includes('github.io'))return'GitHub 下载';if(u.includes('apps.apple.com'))return'App Store 下载';if(u.includes('play.google.com'))return'Google Play 下载';if(u.includes('appgallery.huawei.com'))return'华为应用市场';if(u.includes('t.me'))return'Telegram 下载';return'官网下载'}
 function appCard(x){const tags=[spec(x,'类型'),spec(x,'平台'),spec(x,'内核'),spec(x,'来源')].filter(Boolean);
  const meta=[x.stars!=null?`总 Star <b>${x.stars.toLocaleString()}</b>`:'',x.d7!=null?`${x.dd||7}日 <b>${x.d7>=0?'+':''}${x.d7.toLocaleString()}</b>`:'',x.rc!=null?`评分数 <b>${x.rc.toLocaleString()}</b>`:'',x.ver2?'v'+esc(x.ver2):'',x.upd?'更新 '+esc(x.upd):''].filter(Boolean).join('<br>');
