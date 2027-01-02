@@ -378,11 +378,11 @@ function airportCard(x){
  const parts=[spec(x,'月流量','对应月流量','套餐流量')||(x.t?x.t+' GB':''),spec(x,'速度','带宽'),spec(x,'设备数','设备')].filter(Boolean);
  let sell=(x.sell&&!/已下架|请勿下单/.test(x.sell))?x.sell:(x.desc||'');
  sell=sell.replace(/商家官网宣称|商家后台宣称|官网\/后台宣称|后台宣称|商家宣称|官网宣称/g,'').replace(/[。；;，,\s]+$/,'');
- const tag=x.id===8?['置顶推荐','pin']:/试用/.test(sell)?['试用','warm']:/家宽|家庭宽带/.test(sell)?['家宽','cold']:/专线/.test(sell)?['专线','cold']:null;
+ const tags=[];if(x.id===8)tags.push(['置顶推荐','pin']);const tag2=/试用/.test(sell)?['试用','warm']:/家宽|家庭宽带/.test(sell)?['家宽','cold']:/专线/.test(sell)?['专线','cold']:null;if(tag2)tags.push(tag2);
  let big,small;
  if(x.per==='月均起'&&x.pc){const m=MONTHS[x.per0]||1;big=(x.per0&&x.per0!=='月付'?'≈':'')+'¥'+(+x.pc.toFixed(2))+(x.per0&&x.per0!=='月付'?'/月':'');small=x.per0&&x.per0!=='月付'?x.per0+' ¥'+(+(x.pc*m).toFixed(2)):'/月起';}
  else{big=(x.p||'—').replace(/\s+/g,'');small=x.per||''}
- return `<article class="airrow">${iconHtml(x,40)}<div class="airmain"><div class="airname"><span>${esc(x.n)}</span>${tag&&tab==='airport'?`<span class="airtag ${tag[1]}">${tag[0]}</span>`:''}${x.risk?`<span class="riskbadge">⚠ ${esc(x.risk)}</span>`:``}</div><div class="airspec">${esc(parts.join(' · ')||x.sub||'规格见官网')}</div></div><div class="airside"><span class="airprice">${esc(big)}<small>${esc(small)}</small></span>${buyBtn(x,tab==='airport'?'直达官网':undefined)}</div>${sell?`<div class="airsell">${esc(sell)}</div>`:''}</article>`}
+ return `<article class="airrow">${iconHtml(x,40)}<div class="airmain"><div class="airname"><span>${esc(x.n)}</span>${tab==='airport'?tags.map(tag=>`<span class="airtag ${tag[1]}">${tag[0]}</span>`).join(''):''}${x.risk?`<span class="riskbadge">⚠ ${esc(x.risk)}</span>`:``}</div><div class="airspec">${esc(parts.join(' · ')||x.sub||'规格见官网')}</div></div><div class="airside"><span class="airprice">${esc(big)}<small>${esc(small)}</small></span>${buyBtn(x,tab==='airport'?'直达官网':undefined)}</div>${sell?`<div class="airsell">${esc(sell)}</div>`:''}</article>`}
 function apiCard(x){
  const desc=(x.desc||'').replace(/^是什么：/,'');
  return `<article class="apicard">${iconHtml(x,40)}<div class="apimain"><div class="apiname"><span>${esc(x.n)}</span>${x.p?`<span class="apipromo">${esc(x.p)}</span>`:''}</div></div><div class="apiside">${buyBtn(x)}</div>${desc?`<div class="apidesc">${esc(desc)}</div>`:''}</article>`}
